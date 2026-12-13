@@ -1,6 +1,6 @@
-# Online Shoppers Purchasing Intention — Classification Web Application
+# Online Shoppers Purchasing Intention - Streamlit App
 
-**Programming for Data Science — Term Project**
+**Programming for Data Science - Term Project**
 
 - **Student Name:** Kamasya Atha Frari
 - **Student Number:** 0515230050
@@ -10,25 +10,25 @@
 
 ## Project Description
 
-This interactive Streamlit web application explores and models the **Online Shoppers Purchasing Intention Dataset** from the UCI Machine Learning Repository (Dataset ID: `468`). The objective is to predict whether an e-commerce visitor session will end with a completed purchase (`Revenue = 1`) or without a purchase (`Revenue = 0`) using session navigation metrics, engagement durations, Google Analytics rates, and visitor attributes.
+This Streamlit web app explores the **Online Shoppers Purchasing Intention Dataset** from the UCI Machine Learning Repository (ID: `468`) and builds a binary classification model to predict whether an e-commerce visit ends in a purchase (`Revenue = 1`) or not (`Revenue = 0`).
 
-The application follows a strict, leakage-free machine learning workflow:
+The app is organized into six tabs:
 
-1. **Data Overview:** Business motivation, dataset schema, descriptive statistics, and class imbalance inspection.
-2. **Data Visualization:** Exploratory box plot, interactive KDE histogram, and scatter plot with analytical interpretations.
-3. **Data Pre-processing:** Missing-value audit, numeric correlation heatmap, feature-scale analysis, and a before-and-after preview of training-only standardization and one-hot encoding.
-4. **Feature Importance:** Ranked predictor importances fitted strictly on the processed training set, linked back to exploratory visual findings.
-5. **Classification Model:** Interactive comparison between **Random Forest Classifier** (`n_estimators=100, random_state=42`) and **k-Nearest Neighbors (kNN)** (`n_neighbors=7`) inside a unified `scikit-learn` `ColumnTransformer` + `Pipeline`, evaluated on a stratified 80/20 train-test split.
-6. **Make a Prediction:** Interactive session-input form that passes raw user inputs directly through the trained `Pipeline` to output the predicted class (`WILL PURCHASE` / `WILL NOT PURCHASE`), class probabilities, and test-set performance context.
+1. **Data Overview:** Dataset background, business context, sample rows, column types, `describe()` summary tables, and target class balance.
+2. **Data Visualization:** Box plot of `PageValues` by `Revenue`, an interactive KDE histogram for browsing duration and rate metrics, and a scatter plot of `BounceRates` vs. `ExitRates`.
+3. **Data Pre-processing:** Missing value check, correlation heatmap of numeric features, before-and-after preview of training data transformations, and a feature scale comparison explaining why `StandardScaler` is used.
+4. **Feature Importance:** Random Forest feature rankings fit only on the training set, with a Top 10 horizontal bar chart linked back to the Tab 2 plots.
+5. **Classification Model:** Comparison between **Random Forest Classifier** (`n_estimators=100, random_state=42`) and **k-Nearest Neighbors (kNN)** (`n_neighbors=7`), both using the same 80/20 stratified split and `ColumnTransformer` + `Pipeline` setup to prevent data leakage.
+6. **Make a Prediction:** An interactive form where you can enter session metrics and get a live `WILL PURCHASE` / `WILL NOT PURCHASE` prediction with class probabilities alongside the model's test accuracy and error rate.
 
 ---
 
 ## Dataset Citation & Source
 
 - **Dataset Name:** Online Shoppers Purchasing Intention Dataset
-- **Repository Link:** https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
-- **UCI ML Repository ID:** `468` (loaded programmatically via `ucimlrepo.fetch_ucirepo(id=468)`)
-- **Size:** 12,330 user sessions (each belonging to a different user over a 1-year period), 17 predictive features (14 numeric, 3 categorical), and 1 binary target (`Revenue`).
+- **UCI Link:** https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
+- **UCI ID:** `468` (loaded via `ucimlrepo.fetch_ucirepo(id=468)`)
+- **Size:** 12,330 sessions (one per unique user over a 1-year period), 14 numeric predictors, 3 categorical predictors, and 1 binary target (`Revenue`).
 
 **Citation:**
 > Sakar, C. O., & Kastro, Y. (2018). *Online Shoppers Purchasing Intention Dataset* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q
@@ -37,40 +37,40 @@ The application follows a strict, leakage-free machine learning workflow:
 
 ## Local Setup Instructions
 
-### 1. Clone the Repository
-```bash
-git clone <your-repository-url>
-cd <your-repository-folder>
-```
+1. Clone this repository and enter the project folder:
+   ```bash
+   git clone <your-repository-url>
+   cd <your-repository-folder>
+   ```
 
-### 2. Create and Activate a Virtual Environment (Recommended)
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-# .venv\Scripts\activate         # Windows PowerShell
-```
+2. Create and activate a virtual environment (optional, recommended):
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate        # macOS / Linux
+   # .venv\Scripts\activate         # Windows PowerShell
+   ```
 
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+3. Install the required packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 4. Run the Streamlit Application
-```bash
-streamlit run app.py
-```
+4. Run the Streamlit app:
+   ```bash
+   streamlit run app.py
+   ```
 
-The application will open automatically in your default web browser at `http://localhost:8501`.
+The app will open in your browser at `http://localhost:8501`.
 
 ---
 
-## Project Structure
+## Project Files
 
 ```text
 .
-├── app.py              # Main Streamlit application (6-tab analytics & ML workflow)
-├── requirements.txt    # Python package dependencies
-└── README.md           # Project documentation, setup guide, references, and AI statement
+├── app.py              # Main Streamlit app with all 6 tabs and ML pipeline
+├── requirements.txt    # Python dependencies
+└── README.md           # Project overview, setup steps, references, and AI use statement
 ```
 
 ---
@@ -87,4 +87,4 @@ The application will open automatically in your default web browser at `http://l
 
 ## AI Use Statement
 
-AI assistance was used during the development of this project to help structure the Streamlit application layout, organize the `scikit-learn` preprocessing and modeling pipeline, and debug implementation details. All data analysis steps, anti-leakage design decisions (stratified splitting prior to fitting transformers), feature interpretations, model evaluations, and final code outputs were reviewed, verified, and validated by the student to ensure accuracy and alignment with course requirements.
+I used **Google Gemini** and **Antigravity IDE** during this project to help structure the Streamlit tabs, verify the `scikit-learn` preprocessing and modeling pipeline, and debug layout formatting issues. All code, visualizations, model metrics, and prediction outputs were manually tested and verified by me before submission.
