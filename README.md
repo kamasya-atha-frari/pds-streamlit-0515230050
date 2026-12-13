@@ -4,7 +4,7 @@
 
 - **Student Name:** Kamasya Atha Frari
 - **Student Number:** 0515230050
-- **Live Streamlit App:** [Live Streamlit App Link]
+- **Live Streamlit App:** https://pds-app-0515230050-zrdk2nbbvhnnkmnmrzuobu.streamlit.app
 
 ---
 
